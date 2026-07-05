@@ -6,6 +6,7 @@ import { getIssueAnalytics } from "../services/analyticsService";
 import { analyzeIssue } from "../services/civicIntelligence";
 import { detectDuplicate } from "../services/duplicateDetection";
 import { getIO } from "../socket/index";
+import { NotificationService } from "../services/NotificationService";
 
 import catchAsync from "../utils/catchAsync";
 
@@ -99,6 +100,32 @@ export const updateIssueStatus = catchAsync(
     }
 
     await issue.save();
+
+    // Notify the citizen (reportedBy)
+    let notifTitle = "Issue Status Updated";
+    let notifDesc = `Your issue "${issue.title}" status has been updated to ${status.replace("-", " ")}.`;
+    if (status === "closed") {
+      notifTitle = "Issue Resolved";
+      notifDesc = `Your issue "${issue.title}" has been fixed/resolved.`;
+    }
+    if (comment) {
+      notifDesc += ` Comment: ${comment}`;
+    }
+
+    try {
+      await NotificationService.createForUsers(
+        [issue.reportedBy],
+        issue._id,
+        notifTitle,
+        notifDesc,
+      );
+
+      const io = getIO();
+      io.to(issue.reportedBy.toString()).emit("notification");
+    } catch (err) {
+      console.error("Failed to send status update notification:", err);
+    }
+
     res.status(200).json({ success: true, issue });
   },
 );
