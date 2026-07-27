@@ -56,7 +56,7 @@ export const Header = () => {
   }, []);
 
   useEffect(() => {
-    if (!isAuthenticated || !user) return;
+    if (!isAuthenticated || !user?._id) return;
 
     registerUser(user._id);
   }, [isAuthenticated, user]);

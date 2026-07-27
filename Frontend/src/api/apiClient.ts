@@ -6,7 +6,6 @@ import type {
   Issue,
   IssueAnalytics,
 } from '../types';
-import { notificationAPI } from './notificationAPI';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
