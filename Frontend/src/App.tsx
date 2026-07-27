@@ -23,12 +23,13 @@ function App() {
   const { isAuthenticated, user } = useAuth();
   const canAccessAdmin = isAdminUser(user);
 
+  const SOCKET_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
   useEffect(() => {
     if (isAuthenticated) {
-      initClientSocket('http://localhost:5000');
+      initClientSocket(SOCKET_URL);
     }
-  }, [isAuthenticated]);
-
+  }, [isAuthenticated, SOCKET_URL]);
   return (
     <Router future={{ v7_relativeSplatPath: true, v7_startTransition: true }}>
       {isAuthenticated && <Header />}

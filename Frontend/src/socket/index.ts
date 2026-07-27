@@ -32,7 +32,9 @@ export const initClientSocket = (serverUrl: string): TypedSocket => {
   return socket;
 };
 
-export const getClientSocket = () => initClientSocket('http://localhost:5000');
+const SOCKET_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
+export const getClientSocket = () => initClientSocket(SOCKET_URL);
 
 export const registerLocation = (lat: number, lng: number) => {
   getClientSocket().emit('register_location', { lat, lng });
