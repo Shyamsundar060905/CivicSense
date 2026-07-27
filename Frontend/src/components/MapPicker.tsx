@@ -11,8 +11,6 @@ import L from 'leaflet';
 import type { LeafletMouseEvent } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
-import { Drawer } from 'antd';
-
 interface MapPickerProps {
   onLocationSelect: (lat: number, lng: number, address: string) => void;
   initialLocation?: { lat: number; lng: number };

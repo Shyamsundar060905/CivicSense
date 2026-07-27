@@ -107,7 +107,7 @@ export interface IssueCategory {
 }
 
 export interface Notification {
-  _id?: string;
+  _id: string;
   userId?: string;
   issueId?: string;
   title: string;
